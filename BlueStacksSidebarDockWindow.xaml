@@ -1,0 +1,251 @@
+<Window x:Class="DLuzSensiBS.BlueStacksSidebarDockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="DLuz Sensi BS Dock"
+        Width="36" Height="118"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+    <Window.Resources>
+        <!-- Estilo do Botão de Sensibilidade (Verde Neon) -->
+        <Style x:Key="DockSensBtnStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="#222846" />
+            <Setter Property="BorderBrush" Value="#38EF7D" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#38EF7D" />
+                    <Setter Property="BorderBrush" Value="#FFFFFF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo do Botão de Capa & Assistência (Amarelo/Laranja Neon) -->
+        <Style x:Key="DockCapaBtnStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="#222846" />
+            <Setter Property="BorderBrush" Value="#FF9F43" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF9F43" />
+                    <Setter Property="BorderBrush" Value="#FFFFFF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo do Botão de Painel Completo (Ciano/Azul Neon) -->
+        <Style x:Key="DockStudioBtnStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="#222846" />
+            <Setter Property="BorderBrush" Value="#00D2D3" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#00D2D3" />
+                    <Setter Property="BorderBrush" Value="#FFFFFF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootContainer">
+        <DockPanel LastChildFill="True">
+            <!-- Barra Lateral com os 3 Botões na Lateral do BlueStacks -->
+            <StackPanel DockPanel.Dock="Right" Width="36" VerticalAlignment="Bottom" Margin="0,0,0,0">
+                <!-- Botão 1: 📈 Sensibilidade Geral (Arrastável) -->
+                <Border x:Name="BtnSensDock"
+                        Style="{StaticResource DockSensBtnStyle}"
+                        Width="34" Height="34" Margin="0,0,0,6"
+                        MouseLeftButtonDown="BtnSensDock_MouseLeftButtonDown"
+                        MouseMove="BtnSensDock_MouseMove"
+                        MouseLeftButtonUp="BtnSensDock_MouseLeftButtonUp"
+                        ToolTip="DLuz Sensi BS — Sensibilidade X, Y e Sensor [Arraste para mover na barra]">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#38EF7D" BlurRadius="6" ShadowDepth="0" Opacity="0.8" />
+                    </Border.Effect>
+                    <ui:SymbolIcon Symbol="Target24" FontSize="18" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <!-- Botão 2: 🎯 Sistema Especial de Capa & ADB Free Fire -->
+                <Border x:Name="BtnCapaDock"
+                        Style="{StaticResource DockCapaBtnStyle}"
+                        Width="34" Height="34" Margin="0,0,0,6"
+                        MouseLeftButtonDown="BtnCapaDock_MouseLeftButtonDown"
+                        ToolTip="🎯 Sistema Especial de Capa FF — Y-Boost, Anti-Atrito e Otimização 1000Hz">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#FF9F43" BlurRadius="6" ShadowDepth="0" Opacity="0.8" />
+                    </Border.Effect>
+                    <ui:SymbolIcon Symbol="Flash24" FontSize="18" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <!-- Botão 3: ⚙️ Abrir Painel Completo do DLuz Sensi BS -->
+                <Border x:Name="BtnStudioDock"
+                        Style="{StaticResource DockStudioBtnStyle}"
+                        Width="34" Height="34"
+                        MouseLeftButtonDown="BtnStudioDock_MouseLeftButtonDown"
+                        ToolTip="Abrir Painel Completo do DLuz Sensi BS">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#00D2D3" BlurRadius="6" ShadowDepth="0" Opacity="0.8" />
+                    </Border.Effect>
+                    <ui:SymbolIcon Symbol="Options24" FontSize="18" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </StackPanel>
+
+            <!-- Card 1: Painel de Sensibilidade Geral (Ao Clicar em 📈) -->
+            <Border x:Name="SensCardPanel"
+                    Visibility="Collapsed"
+                    Background="#F7111425"
+                    BorderBrush="#38EF7D"
+                    BorderThickness="1.5"
+                    CornerRadius="10"
+                    Padding="14,12"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    Width="290">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="16" ShadowDepth="4" Opacity="0.9" />
+                </Border.Effect>
+                <StackPanel Orientation="Vertical">
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="🎯 Sensibilidade BlueStacks" FontWeight="Bold" FontSize="12.5" Foreground="#38EF7D" VerticalAlignment="Center" />
+                        <ui:Button Content="✖" HorizontalAlignment="Right" Appearance="Secondary" Click="BtnCloseCards_Click" Padding="6,2" FontSize="10" />
+                    </DockPanel>
+
+                    <!-- Presets Rápidos -->
+                    <TextBlock Text="Preset Rápido:" Foreground="#CAD4E8" FontSize="10.5" Margin="0,0,0,2" />
+                    <ComboBox ItemsSource="{Binding PresetsDisponiveis}" SelectedItem="{Binding PresetSelecionado, Mode=TwoWay}" DisplayMemberPath="Nome" FontSize="11" Margin="0,0,0,8" />
+
+
+                    <!-- Sens X Slider -->
+                    <DockPanel Margin="0,0,0,1">
+                        <TextBlock Text="Sensibilidade X (Giro):" Foreground="#CAD4E8" FontSize="11" />
+                        <TextBlock Text="{Binding SensibilidadeX, StringFormat={}{0:F2}}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#38EF7D" FontSize="11" />
+                    </DockPanel>
+                    <Slider Minimum="0.01" Maximum="2.0" Value="{Binding SensibilidadeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SmallChange="0.01" LargeChange="0.05" Margin="0,0,0,8" />
+
+                    <!-- Sens Y Slider -->
+                    <DockPanel Margin="0,0,0,1">
+                        <TextBlock Text="Sensibilidade Y (Subida):" Foreground="#CAD4E8" FontSize="11" />
+                        <TextBlock Text="{Binding SensibilidadeY, StringFormat={}{0:F2}}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#38EF7D" FontSize="11" />
+                    </DockPanel>
+                    <Slider Minimum="0.01" Maximum="2.0" Value="{Binding SensibilidadeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SmallChange="0.01" LargeChange="0.05" Margin="0,0,0,8" />
+
+                    <!-- Puxada de Capa Geral -->
+                    <DockPanel Margin="0,0,0,1">
+                        <TextBlock Text="Puxada de Capa Geral (Y):" Foreground="#FF9F43" FontWeight="Bold" FontSize="11" />
+                        <TextBlock Text="{Binding PuxadaCapa, StringFormat={}{0:F2}x}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#FFD32A" FontSize="11" />
+                    </DockPanel>
+                    <Slider Minimum="1.0" Maximum="2.5" Value="{Binding PuxadaCapa, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SmallChange="0.01" LargeChange="0.05" Margin="0,0,0,10" />
+
+                    <ui:Button Content="Salvar e Fechar" Appearance="Primary" HorizontalAlignment="Stretch" Click="BtnCloseCards_Click" Padding="10,5" FontWeight="Bold" FontSize="11.5" />
+                </StackPanel>
+            </Border>
+
+            <!-- Card 2: Painel Especial de Capa Free Fire — 3 Métodos (Ao Clicar em 🎯) -->
+            <Border x:Name="CapaCardPanel"
+                    Visibility="Collapsed"
+                    Background="#F7111425"
+                    BorderBrush="#FF9F43"
+                    BorderThickness="1.5"
+                    CornerRadius="10"
+                    Padding="14,12"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    Width="295">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="16" ShadowDepth="4" Opacity="0.9" />
+                </Border.Effect>
+                <StackPanel Orientation="Vertical">
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="🎯 Sistema Especial de Capa (FF)" FontWeight="Bold" FontSize="12.5" Foreground="#FF9F43" VerticalAlignment="Center" />
+                        <ui:Button Content="✖" HorizontalAlignment="Right" Appearance="Secondary" Click="BtnCloseCards_Click" Padding="6,2" FontSize="10" />
+                    </DockPanel>
+
+                    <!-- Método 0: 🖱️ AUTO SUBIDA DE MIRA NO TIRO (M1) -->
+                    <Border Background="#1C223D" BorderBrush="#38EF7D" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,8">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <CheckBox Content="🖱️ Auto Subida (M1)" IsChecked="{Binding AutoSubidaAtiva, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FontWeight="Bold" Foreground="#38EF7D" FontSize="11" VerticalAlignment="Center" />
+                                    <Border Background="#121828" BorderBrush="#38EF7D" BorderThickness="1" CornerRadius="4" Padding="4,1" Margin="4,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding TeclaToggleSubida, StringFormat='[{0}]'}" FontWeight="Bold" FontSize="9.5" Foreground="#38EF7D" />
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="{Binding AutoSubidaForca, StringFormat='{}{0:F1} px'}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#38EF7D" FontSize="11" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <TextBlock Text="Pressione a tecla de atalho ou clique no switch para alternar." FontSize="9" Foreground="#8C9BB4" Margin="0,0,0,4" />
+                            <Slider Minimum="1.0" Maximum="10.0" Value="{Binding AutoSubidaForca, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SmallChange="0.5" LargeChange="1.0" IsEnabled="{Binding AutoSubidaAtiva}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Método 1: Y-Boost no Disparo M1 -->
+                    <Border Background="#1C223D" CornerRadius="8" Padding="10,8" Margin="0,0,0,8">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,2">
+                                <TextBlock Text="1. Y-Boost no Tiro (M1):" FontWeight="Bold" Foreground="#38EF7D" FontSize="11" />
+                                <TextBlock Text="{Binding FireYBoost, StringFormat={}{0:F2}x}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#FFD32A" FontSize="11" />
+                            </DockPanel>
+                            <TextBlock Text="Multiplica a subida exclusivamente ao atirar." FontSize="9.5" Foreground="#8C9BB4" Margin="0,0,0,4" />
+                            <Slider Minimum="1.0" Maximum="2.5" Value="{Binding FireYBoost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SmallChange="0.05" LargeChange="0.1" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Método 2: Quebra de Atrito Magnético Inicial -->
+                    <Border Background="#1C223D" CornerRadius="8" Padding="10,8" Margin="0,0,0,8">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,2">
+                                <CheckBox Content="2. Quebra de Atrito (180ms)" IsChecked="{Binding AntiFriction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FontWeight="Bold" Foreground="#38EF7D" FontSize="11" />
+                                <TextBlock Text="{Binding AntiFrictionIntensity, StringFormat={}{0:F2}x}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#FFD32A" FontSize="11" />
+                            </DockPanel>
+                            <TextBlock Text="Solta a mira travada no peito no início da puxada." FontSize="9.5" Foreground="#8C9BB4" Margin="0,0,0,4" />
+                            <Slider Minimum="1.0" Maximum="2.0" Value="{Binding AntiFrictionIntensity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SmallChange="0.05" LargeChange="0.1" IsEnabled="{Binding AntiFriction}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Método 3: Y-Boost na Mira Aberta (ADS / M2) -->
+                    <Border Background="#1C223D" CornerRadius="8" Padding="10,8" Margin="0,0,0,8">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,2">
+                                <TextBlock Text="3. Y-Boost Mira Aberta (ADS):" FontWeight="Bold" Foreground="#38EF7D" FontSize="11" />
+                                <TextBlock Text="{Binding ScopeYBoost, StringFormat={}{0:F2}x}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#FFD32A" FontSize="11" />
+                            </DockPanel>
+                            <TextBlock Text="Facilita subir capa com Red Dot, 2x e 4x abertas." FontSize="9.5" Foreground="#8C9BB4" Margin="0,0,0,4" />
+                            <Slider Minimum="1.0" Maximum="2.5" Value="{Binding ScopeYBoost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SmallChange="0.05" LargeChange="0.1" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Método 4: Resposta de Toque Android via ADB -->
+                    <Border Background="#1C223D" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="4. Calibração Android ADB (1000Hz):" FontWeight="Bold" Foreground="#38EF7D" FontSize="11" Margin="0,0,0,2" />
+                            <TextBlock Text="Acelera a taxa de toque do Android para 1000Hz." FontSize="9.5" Foreground="#8C9BB4" Margin="0,0,0,6" />
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="6" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:Button Grid.Column="0" Content="⚡ Ativar 1000Hz" Appearance="Primary" Command="{Binding OtimizarToque1000HzCommand}" HorizontalAlignment="Stretch" Padding="6,4" FontWeight="Bold" FontSize="10.5" />
+                                <ui:Button Grid.Column="2" Content="🔄 Restaurar" Appearance="Secondary" Command="{Binding RestaurarToquePadraoCommand}" HorizontalAlignment="Stretch" Padding="6,4" FontWeight="SemiBold" FontSize="10.5" />
+                            </Grid>
+                            <TextBlock Text="{Binding StatusOtimizacaoAdb}" FontSize="9.5" Foreground="#38EF7D" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <ui:Button Content="Concluir e Salvar" Appearance="Secondary" HorizontalAlignment="Stretch" Click="BtnCloseCards_Click" Padding="10,5" FontWeight="Bold" FontSize="11.5" />
+                </StackPanel>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,100 @@
+<Window x:Class="DLuzSensiBS.CompactWidgetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="DLuz Sensi BS - Mini Widget"
+        Height="62" Width="460"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Topmost="True"
+        ShowInTaskbar="False"
+        WindowStartupLocation="Manual"
+        Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Border Background="#F20D1120" BorderBrush="#38EF7D" BorderThickness="1.5" CornerRadius="12" Padding="12,6" Margin="4">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="12" ShadowDepth="3" Opacity="0.8" />
+        </Border.Effect>
+
+        <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Status Dot & Title -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                <Ellipse Width="10" Height="10" Margin="0,0,8,0">
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse">
+                            <Setter Property="Fill" Value="#6C7A9C" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CapturandoCursor}" Value="True">
+                                    <Setter Property="Fill" Value="#38EF7D" />
+                                </DataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding MapeamentoAtivo}" Value="True" />
+                                        <Condition Binding="{Binding CapturandoCursor}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Fill" Value="#FECA57" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
+                <TextBlock Text="DLuz Sensi" FontWeight="Bold" FontSize="12.5" Foreground="White" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Live Values Display -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Border Background="#161E34" BorderBrush="#2D3A62" BorderThickness="1" CornerRadius="6" Padding="6,2" Margin="0,0,6,0">
+                    <TextBlock FontSize="10.5" Foreground="#CAD4E8">
+                        <Run Text="X: " Foreground="#8C9BB4" />
+                        <Run Text="{Binding SensibilidadeX, StringFormat='{}{0:F2}'}" FontWeight="Bold" Foreground="#38EF7D" />
+                    </TextBlock>
+                </Border>
+
+                <Border Background="#161E34" BorderBrush="#2D3A62" BorderThickness="1" CornerRadius="6" Padding="6,2" Margin="0,0,6,0">
+                    <TextBlock FontSize="10.5" Foreground="#CAD4E8">
+                        <Run Text="Y: " Foreground="#8C9BB4" />
+                        <Run Text="{Binding SensibilidadeY, StringFormat='{}{0:F2}'}" FontWeight="Bold" Foreground="#38EF7D" />
+                    </TextBlock>
+                </Border>
+
+                <Border Background="#161E34" BorderBrush="#2D3A62" BorderThickness="1" CornerRadius="6" Padding="6,2" Margin="0,0,6,0">
+                    <TextBlock FontSize="10.5" Foreground="#CAD4E8">
+                        <Run Text="Capa: " Foreground="#8C9BB4" />
+                        <Run Text="{Binding PuxadaCapa, StringFormat='{}{0:F2}'}" FontWeight="Bold" Foreground="#FF9F43" />
+                    </TextBlock>
+                </Border>
+
+                <Border Background="#1C2748" BorderBrush="#38EF7D" BorderThickness="1" CornerRadius="6" Padding="6,2">
+                    <TextBlock Text="{Binding TeclaToggle}" FontWeight="Bold" FontSize="10.5" Foreground="#38EF7D" />
+                </Border>
+            </StackPanel>
+
+            <!-- Buttons -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:Button Command="{Binding AlternarMotorCommand}" Padding="6,3" Margin="0,0,4,0" ToolTip="Ativar / Pausar motor">
+                    <ui:Button.Style>
+                        <Style TargetType="ui:Button">
+                            <Setter Property="Appearance" Value="Secondary" />
+                            <Setter Property="Content" Value="▶" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding MapeamentoAtivo}" Value="True">
+                                    <Setter Property="Appearance" Value="Primary" />
+                                    <Setter Property="Content" Value="⏹" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:Button.Style>
+                </ui:Button>
+
+                <ui:Button Content="✕" Appearance="Secondary" Padding="6,3" Click="Fechar_Click" ToolTip="Fechar mini-widget" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

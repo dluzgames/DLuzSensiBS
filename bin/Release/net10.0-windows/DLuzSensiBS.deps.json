@@ -1,0 +1,95 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "DLuzSensiBS/1.1.0": {
+        "dependencies": {
+          "CommunityToolkit.Mvvm": "8.4.0.0",
+          "INIFileParser": "2.5.2.0",
+          "WinRT.Runtime": "2.2.0.0",
+          "Wpf.Ui.Abstractions": "4.3.0.0",
+          "Wpf.Ui": "4.3.0.0"
+        },
+        "runtime": {
+          "DLuzSensiBS.dll": {}
+        }
+      },
+      "CommunityToolkit.Mvvm/8.4.0.0": {
+        "runtime": {
+          "CommunityToolkit.Mvvm.dll": {
+            "assemblyVersion": "8.4.0.0",
+            "fileVersion": "8.4.0.1"
+          }
+        }
+      },
+      "INIFileParser/2.5.2.0": {
+        "runtime": {
+          "INIFileParser.dll": {
+            "assemblyVersion": "2.5.2.0",
+            "fileVersion": "2.5.2.0"
+          }
+        }
+      },
+      "WinRT.Runtime/2.2.0.0": {
+        "runtime": {
+          "WinRT.Runtime.dll": {
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.48161"
+          }
+        }
+      },
+      "Wpf.Ui.Abstractions/4.3.0.0": {
+        "runtime": {
+          "Wpf.Ui.Abstractions.dll": {
+            "assemblyVersion": "4.3.0.0",
+            "fileVersion": "4.3.0.0"
+          }
+        }
+      },
+      "Wpf.Ui/4.3.0.0": {
+        "runtime": {
+          "Wpf.Ui.dll": {
+            "assemblyVersion": "4.3.0.0",
+            "fileVersion": "4.3.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "DLuzSensiBS/1.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CommunityToolkit.Mvvm/8.4.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "INIFileParser/2.5.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "WinRT.Runtime/2.2.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Wpf.Ui.Abstractions/4.3.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Wpf.Ui/4.3.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DLuzSensiBS</AssemblyName>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <Product>DLuz Sensi BS</Product>
+    <Title>DLuz Sensi BS - Motor de Sensibilidade &amp; Capa 1000Hz</Title>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <StartupObject>DLuzSensiBS.Program</StartupObject>
+    <ApplicationIcon>..\app.ico</ApplicationIcon>
+    <RootNamespace>DLuzSensiBS</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Wpf.Ui">
+      <HintPath>..\lib\Wpf.Ui.dll</HintPath>
+    </Reference>
+    <Reference Include="Wpf.Ui.Abstractions">
+      <HintPath>..\lib\Wpf.Ui.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="CommunityToolkit.Mvvm">
+      <HintPath>..\lib\CommunityToolkit.Mvvm.dll</HintPath>
+    </Reference>
+    <Reference Include="WinRT.Runtime">
+      <HintPath>..\lib\WinRT.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="INIFileParser">
+      <HintPath>..\lib\INIFileParser.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Utilitários e Helpers -->
+  <ItemGroup>
+    <Compile Include="..\DLuz\Helpers\AppLogger.cs" Link="Core\Helpers\AppLogger.cs" />
+    <Compile Include="..\DLuz\Helpers\AppPaths.cs" Link="Core\Helpers\AppPaths.cs" />
+    <Compile Include="..\DLuz\ArquitecturaHelper.cs" Link="Core\Helpers\ArquitecturaHelper.cs" />
+    <Compile Include="..\DLuz\FabricaProcesos.cs" Link="Core\Helpers\FabricaProcesos.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\RuntimeAssets\bin\**\*">
+      <Link>bin\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

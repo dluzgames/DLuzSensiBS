@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+
+  <!-- Converters -->
+  <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+  <!-- ======================================================== -->
+  <!-- GOOGLE STITCH: KINETIC DARK GAMING DESIGN TOKENS        -->
+  <!-- ======================================================== -->
+
+  <!-- Surfaces & Backgrounds -->
+  <SolidColorBrush x:Key="Stitch.SurfaceLowest" Color="#0C0E17" />
+  <SolidColorBrush x:Key="Stitch.Surface" Color="#11131C" />
+  <SolidColorBrush x:Key="Stitch.SurfaceContainerLow" Color="#161824" />
+  <SolidColorBrush x:Key="Stitch.SurfaceContainer" Color="#1A1D2B" />
+  <SolidColorBrush x:Key="Stitch.SurfaceContainerHigh" Color="#222638" />
+  <SolidColorBrush x:Key="Stitch.SurfaceContainerHighest" Color="#2A2F45" />
+
+  <!-- Borders & Outlines -->
+  <SolidColorBrush x:Key="Stitch.BorderCyber" Color="#1F3354" />
+  <SolidColorBrush x:Key="Stitch.BorderCyberGlow" Color="#1B5B8A" />
+  <SolidColorBrush x:Key="Stitch.BorderCyan" Color="#4CD7F6" />
+  <SolidColorBrush x:Key="Stitch.BorderGreen" Color="#4BE277" />
+  <SolidColorBrush x:Key="Stitch.BorderGold" Color="#F0C300" />
+
+  <!-- Neon Brand Colors -->
+  <SolidColorBrush x:Key="Stitch.PrimaryGreen" Color="#4BE277" />
+  <SolidColorBrush x:Key="Stitch.PrimaryGreenDark" Color="#006E2F" />
+  <SolidColorBrush x:Key="Stitch.SecondaryCyan" Color="#4CD7F6" />
+  <SolidColorBrush x:Key="Stitch.SecondaryCyanDark" Color="#03B5D3" />
+  <SolidColorBrush x:Key="Stitch.TertiaryGold" Color="#F0C300" />
+  <SolidColorBrush x:Key="Stitch.ErrorRed" Color="#FF6B6B" />
+
+  <!-- Typography Colors -->
+  <SolidColorBrush x:Key="Stitch.TextPrimary" Color="#E1E1EF" />
+  <SolidColorBrush x:Key="Stitch.TextSecondary" Color="#BCCBB9" />
+  <SolidColorBrush x:Key="Stitch.TextMuted" Color="#869585" />
+  <SolidColorBrush x:Key="Stitch.TextDim" Color="#4A5568" />
+
+  <!-- Linear Gradients -->
+  <LinearGradientBrush x:Key="Stitch.CyberFrameGradient" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#1A2A4A" Offset="0.0" />
+    <GradientStop Color="#0D1322" Offset="0.5" />
+    <GradientStop Color="#111B30" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="Stitch.PodGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#1A2D4C" Offset="0.0" />
+    <GradientStop Color="#0E182A" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="Stitch.CyanGlowGradient" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Color="#03B5D3" Offset="0.0" />
+    <GradientStop Color="#4CD7F6" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="Stitch.GoldRibbonGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#FFE083" Offset="0.0" />
+    <GradientStop Color="#F0C300" Offset="0.6" />
+    <GradientStop Color="#A67C00" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <!-- Legacy Sensi references mapping to Stitch tokens for full backward compatibility -->
+  <SolidColorBrush x:Key="Sensi.BgMain" Color="#0C0E17" />
+  <SolidColorBrush x:Key="Sensi.BgCard" Color="#161824" />
+  <SolidColorBrush x:Key="Sensi.BgCardHeader" Color="#1E2335" />
+  <SolidColorBrush x:Key="Sensi.TextPrimary" Color="#E1E1EF" />
+  <SolidColorBrush x:Key="Sensi.TextSecondary" Color="#BCCBB9" />
+  <SolidColorBrush x:Key="Sensi.TextMuted" Color="#869585" />
+  <SolidColorBrush x:Key="Sensi.AccentGreen" Color="#4BE277" />
+  <SolidColorBrush x:Key="Sensi.AccentCyan" Color="#4CD7F6" />
+  <SolidColorBrush x:Key="Sensi.AccentOrange" Color="#FF9F43" />
+
+  <!-- Cyber Slider Style with Neon Cyan Fill -->
+  <Style x:Key="Stitch.CyberSlider" TargetType="Slider">
+    <Setter Property="Foreground" Value="#4CD7F6" />
+    <Setter Property="Background" Value="#1A2035" />
+    <Setter Property="SmallChange" Value="0.01" />
+    <Setter Property="LargeChange" Value="0.05" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Monospaced Value Box -->
+  <Style x:Key="Stitch.ValueBox" TargetType="Border">
+    <Setter Property="Background" Value="#101524" />
+    <Setter Property="BorderBrush" Value="#2D436D" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+  </Style>
+
+</ResourceDictionary>
